@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capo Pizza - Proposition Commerciale / Version de Démonstration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --primary-dark: #e84118;
+            --dark: #1e1e24;
+            --light: #f7f9fc;
+            --white: #ffffff;
+            --gray: #718093;
+            --border: #dcdde1;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* 1. Bannière de Démonstration */
+        .demo-banner {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-banner span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 48px;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-call {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-call:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 30, 36, 0.7), rgba(30, 30, 36, 0.7)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: 0.2s;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Menu Grid Layout */
+        .menu-category {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .menu-category h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .item-info p {
+            font-size: 0.85srem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        /* Grille double colonnes pour les catégories principales */
+        .dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .dual-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Section Info / Contact */
+        .info-card {
+            background: var(--dark);
+            color: white;
+            border-radius: 12px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .info-card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .info-card p, .info-card a {
+            color: #dcdde1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .info-card a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #141418;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Bannière de Démonstration -->
+    <div class="demo-banner">
+        <span>PROPOSITION COMMERCIALE</span>
+        Version de Démonstration — Proposition de Refonte Web pour Capo Pizza
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">CAPO <span>PIZZA</span></a>
+            <ul class="nav-links">
+                <li><a href="#pates">Pâtes & Salades</a></li>
+                <li><a href="#tacos-naan">Tacos & Naan</a></li>
+                <li><a href="#texmex">Tex-Mex & Paninis</a></li>
+                <li><a href="#assiettes">Assiettes & Enfants</a></li>
+                <li><a href="#desserts">Desserts & Boissons</a></li>
+                <li><a href="tel:0355016739" class="btn-call">📞 03 55 01 67 39</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>CAPO PIZZA</h1>
+        <p>Pizzas, Pâtes, Tacos, Cheese Naan et Spécialités sur place ou à emporter</p>
+        <div class="hero-actions">
+            <a href="tel:0355016739" class="btn-main">Commander par Téléphone</a>
+        </div>
+    </section>
+
+    <!-- Contenu Principal du Menu -->
+    <div class="container">
+
+        <!-- Ligne 1 : Pâtes & Salades -->
+        <div class="dual-grid" id="pates">
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Nos Pâtes (Penne / Tagliatelle)</h3>
+                <p style="font-size:0.85rem; color:var(--gray); margin-bottom:15px;">Pain offert sur demande</p>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>4 Fromages</h4>
+                        <p>Crème fraîche, gorgonzola, brie, chèvre, parmesan.</p>
+                    </div>
+                    <div class="item-price">14,00 €</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Bolognaise</h4>
+                        <p>Sauce tomate, viande hachée, parmesan.</p>
+                    </div>
+                    <div class="item-price">—</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Carbonara</h4>
+                        <p>Crème fraîche, lardons grillés, jaune d'œuf, parmesan.</p>
+                    </div>
+                    <div class="item-price">—</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Saumon</h4>
+                        <p>Crème fraîche, saumon, citron, parmesan.</p>
+                    </div>
+                    <div class="item-price">—</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Pâtes Alfred</h4>
+                        <p>Crème fraîche, champignons, poulet, oignon caramélisé, parmesan.</p>
+                    </div>
+                    <div class="item-price">—</div>
+                </div>
+            </div>
+
+            <div class="menu-category" style="margin-bottom:0;" id="salades">
+                <h3>Nos Salades</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Classic</h4>
+                        <p>Salade, tomate, olives.</p>
+                    </div>
+                    <div class="item-price">6,00 €</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Nicoise</h4>
+                        <p>Salade, tomate, thon, olives, œuf.</p>
+                    </div>
+                    <div class="item-price">8,00 €</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Alaska</h4>
+                        <p>Salade, tomate, saumon, avocat, olives.</p>
+                    </div>
+                    <div class="item-price">8,00 €</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Avocat Crevette</h4>
+                        <p>Salade, tomate, crevettes, avocat, maïs, olives.</p>
+                    </div>
+                    <div class="item-price">8,00 €</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Chèvre / César / Savoyarde</h4>
+                        <p>Déclinaisons gourmandes sur base salade, tomate.</p>
+                    </div>
+                    <div class="item-price">8,00 €</div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- Ligne 2 : Cheese Naan & Baguettes Farcies -->
+        <div class="dual-grid" id="tacos-naan">
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Cheese Naan</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Menu Cheese Naan</h4>
+                        <p>1 viande au choix, crudités, sauce aux choix + Boisson 33cl.</p>
+                    </div>
+                    <div class="item-price">11,50 €</div>
+                </div>
+            </div>
+
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Baguettes Farcies</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Baguette Farcie</h4>
+                        <p>1 viande au choix, mozzarella, crudités, sauce aux choix.</p>
+                    </div>
+                    <div class="item-price">11,50 €</div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- Ligne 3 : Tex-Mex & Paninis -->
+        <div class="dual-grid" id="texmex">
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Nos Tex-Mex</h3>
+                <div class="menu-item"><div class="item-info"><h4>Tenders</h4></div><div class="item-price">8p: 10,00 € / 12p: 14,00 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Wings</h4></div><div class="item-price">8p: 8,50 € / 12p: 11,50 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Nuggets</h4></div><div class="item-price">8p: 8,50 € / 12p: 11,50 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Mozza Sticks</h4></div><div class="item-price">8p: 8,50 € / 12p: 11,50 €</div></div>
+            </div>
+
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Nos Paninis</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Panini (Base crème + fromage)</h4>
+                        <p>Viande hachée, Merguez, Saumon, Jambon, Poulet, Lardons, Kebab (Fait maison).</p>
+                    </div>
+                    <div class="item-price">8,00 €</div>
+                </div>
+                <div class="menu-item" style="margin-top:10px;">
+                    <div class="item-info">
+                        <h4>Frites Campagnarde</h4>
+                        <p>Frites, sauce campagnarde, cheddar, lardons, oignons frits.</p>
+                    </div>
+                    <div class="item-price">6,00 €</div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- Ligne 4 : Assiettes & Menu Enfant -->
+        <div class="dual-grid" id="assiettes">
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Nos Assiettes</h3>
+                <div class="menu-item"><div class="item-info"><h4>Assiette Kebab</h4><p>Crudités, kebab, frites.</p></div><div class="item-price">11,00 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Assiette Chicken</h4><p>Crudités, poulet curry, frites.</p></div><div class="item-price">11,00 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Assiette Steak</h4><p>Crudités, 2 steaks 90g, frites.</p></div><div class="item-price">11,00 €</div></div>
+                <div class="menu-item"><div class="item-info"><h4>Assiette Mixte</h4><p>Crudités, 2 viandes au choix, frites.</p></div><div class="item-price">12,50 €</div></div>
+            </div>
+
+            <div class="menu-category" style="margin-bottom:0;">
+                <h3>Menu Enfant</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Formule Enfant</h4>
+                        <p>Burger ou 6 Nuggets ou 4 Tenders + Frites + Capri-Sun.</p>
+                    </div>
+                    <div class="item-price">7,00 €</div>
+                </div>
+                <div style="margin-top:20px;">
+                    <h3>Barquettes de Frites / Potatoes</h3>
+                    <div class="menu-item"><div class="item-info"><h4>Frites / Potatoes</h4></div><div class="item-price">Moyenne: 4,00 € / Grande: 5,00 €</div></div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <!-- Ligne 5 : Milk-shakes, Desserts & Boissons -->
+        <div class="menu-category" id="desserts">
+            <h3>Milk-shakes, Desserts & Glaces</h3>
+            <div class="menu-grid">
+                <div>
+                    <h4 style="color:var(--primary); margin-bottom:8px;">Milk-shake (5,00 €)</h4>
+                    <p style="font-size:0.9rem; color:var(--gray);">Parfums : Vanille, Fraise, Praline, Chocolat.<br>Suppléments gourmands (Oreo, Kinder, Nutella, etc.) : +1,00 €</p>
+                </div>
+                <div>
+                    <h4 style="color:var(--primary); margin-bottom:8px;">Desserts (3,00 €)</h4>
+                    <p style="font-size:0.9rem; color:var(--gray);">Tarte aux pommes, Tarte aux daims, Tiramisu.<br>Brownie : 2,00 €</p>
+                </div>
+                <div>
+                    <h4 style="color:var(--primary); margin-bottom:8px;">Glaces & Boissons</h4>
+                    <p style="font-size:0.9rem; color:var(--gray);">Pot 100ml : 3,50 € | Pot 500ml : 7,50 € (Häagen-Dazs)<br>Boissons 33cl (2,00 €) | Maxi 1,5L (3,50 €) | Oasis / Tropico (4,00 €)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Contact & Infos -->
+        <div class="info-card">
+            <div>
+                <h3>Capo Pizza</h3>
+                <p>📞 Téléphone : <a href="tel:0355016739">03 55 01 67 39</a></p>
+                <p>🌐 Réseaux Sociaux : <strong>Capopizza88</strong> (Facebook, Instagram, Snapchat)</p>
+            </div>
+            <div>
+                <h3>Commandez dès maintenant</h3>
+                <p>Envie de déguster nos pizzas, pâtes et spécialités ? Passez nous voir sur place ou commandez directement par téléphone !</p>
+                <a href="tel:0355016739" class="btn-main" style="display:inline-block; margin-top:10px;">Appeler le 03 55 01 67 39</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Capo Pizza. Tous droits réservés.</p>
+        <p>Proposition commerciale de refonte UI/UX réalisée par votre expert en développement web.</p>
+    </footer>
+
+</body>
+</html>
